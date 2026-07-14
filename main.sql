@@ -23,6 +23,7 @@ CREATE TABLE projects (
     image_path VARCHAR(255) DEFAULT NULL,
     profile_id int NOT NULL,
     show_on_cv BOOLEAN DEFAULT TRUE,
+    see_how_it_works VARCHAR(255) DEFAULT NULL,
     foreign key(profile_id) references profiles(profile_id) on delete cascade
 );
 
