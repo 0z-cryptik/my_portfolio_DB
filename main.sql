@@ -9,21 +9,22 @@ CREATE TABLE profiles (
 );
 
 CREATE TABLE skills (
-    skill_id int AUTO_INCREMENT PRIMARY KEY,
+    skill_id INT AUTO_INCREMENT PRIMARY KEY,
     skill_name VARCHAR(50) NOT NULL UNIQUE
 );
 
 CREATE TABLE projects (
-    project_id int AUTO_INCREMENT PRIMARY KEY,
+    project_id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
     repo_link VARCHAR(255) NOT NULL,
     backend_repo VARCHAR(255) DEFAULT NULL,
     live_link VARCHAR(255),
     image_path VARCHAR(255) DEFAULT NULL,
-    profile_id int NOT NULL,
+    profile_id INT NOT NULL,
     show_on_cv BOOLEAN DEFAULT TRUE,
     see_how_it_works VARCHAR(255) DEFAULT NULL,
+    display_order INT DEFAULT 0,
     foreign key(profile_id) references profiles(profile_id) on delete cascade
 );
 
